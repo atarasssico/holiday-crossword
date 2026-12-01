@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Where's Guenda?</title>
+<title>What is Guenda doing during her holidays?</title>
 <meta name="description" content="A tiny holiday crossword. Solve it to find out what I'm up to.">
-<meta property="og:title" content="Where's Guenda?">
+<meta property="og:title" content="What is Guenda doing during her holidays?">
 <meta property="og:description" content="A tiny holiday crossword. Solve it to find out what I'm up to.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b3261e'/><text x='16' y='23' font-family='Georgia' font-size='20' font-weight='700' fill='%23fbf6ee' text-anchor='middle'>G</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,20 +237,20 @@
     object-fit: cover;
     background: var(--red-soft);
   }
-  .reveal-body { padding: 24px; }
+  .reveal-body { padding: 24px 64px 16px 24px; }
   .reveal-body .kicker { margin-bottom: 4px; }
   .reveal-body h2 {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 40px;
-    line-height: 1.05;
-    margin: 0 0 16px;
+    font-size: 32px;
+    line-height: 1.1;
+    margin: 0 0 8px;
     color: var(--red);
   }
   .reveal-body p { margin: 0 0 16px; }
   .reveal-body p:last-child { margin-bottom: 0; }
   .x {
     position: absolute;
-    top: 12px; right: 12px;
+    top: 16px; right: 16px;
     width: 40px; height: 40px;
     border-radius: 999px;
     border: 0;
@@ -286,7 +286,7 @@
 <div class="wrap">
   <header>
     <p class="kicker">Out of office</p>
-    <h1>Where's Guenda?</h1>
+    <h1>What is Guenda doing during her holidays?</h1>
     <p class="intro">I'm off for the holidays. Solve the crossword to see what I'm up to.</p>
   </header>
 
@@ -330,12 +330,11 @@
   <button class="x" type="button" id="closeReveal" aria-label="Close">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
   </button>
-  <img class="reveal-img" id="revealImg" src="reveal.svg" alt="A mug of hot cocoa next to a plate of decorated cookies">
   <div class="reveal-body">
-    <p class="kicker">You solved it</p>
     <h2 id="revealTitle"></h2>
     <div id="revealText"></div>
   </div>
+  <img class="reveal-img" id="revealImg" src="reveal.svg" alt="A mug of hot cocoa next to a plate of decorated cookies">
 </dialog>
 
 <script>
@@ -359,10 +358,9 @@ const PUZZLE = {
   reveal: {
     image: "reveal.svg",          // swap for your own photo, e.g. "reveal.jpg"
     imageAlt: "A mug of hot cocoa next to a plate of decorated cookies",
-    title: "La dolce vita",
+    title: "You solved it, congrats!",
     paragraphs: [
-      "I'm back home in Italy with a mug of dark hot cocoa, Home Alone and Die Hard on repeat, and more cookies than any one kitchen should hold.",
-      "At some point I'll also try, once again, to explain to my mamma what I do for a living."
+      "Here's what Guenda is doing right now and until the 4th of January, when she'll be back."
     ]
   }
 };
