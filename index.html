@@ -342,20 +342,20 @@
 <script>
 /* ---------- Content: edit this block ---------- */
 const PUZZLE = {
-  width: 9,
-  height: 11,
+  width: 10,
+  height: 10,
   // x/y = first letter (0-based column/row), dir A = across, D = down
   words: [
-    { answer: "COMPUTERS", x: 0, y: 1, dir: "A", clue: "My job, according to my mom: “something with ___”" },
-    { answer: "MCCLANE",   x: 2, y: 3, dir: "A", clue: "Die Hard's hero, John ___" },
-    { answer: "DARK",      x: 1, y: 5, dir: "A", clue: "Milk, white or ___? How I take my hot cocoa" },
-    { answer: "COOKIES",   x: 0, y: 8, dir: "A", clue: "What I'll be baking by the dozen" },
-    { answer: "ICING",     x: 0, y: 0, dir: "D", clue: "What I'll pipe onto all those cookies" },
-    { answer: "ITALY",     x: 5, y: 0, dir: "D", clue: "Where I'll be: land of pasta, nonnas and three-hour lunches" },
-    { answer: "MAMMA",     x: 2, y: 1, dir: "D", clue: "Who I'll explain my job to, again (Italian)" },
-    { answer: "KEVIN",     x: 4, y: 5, dir: "D", clue: "The kid left Home Alone, on my screen every December" },
-    { answer: "YES",       x: 6, y: 6, dir: "D", clue: "Is Die Hard a Christmas movie?" },
-    { answer: "COCOA",     x: 0, y: 6, dir: "D", clue: "In my mug every evening: hot ___" }
+    { answer: "COMPUTERS", x: 1, y: 6, dir: "A", clue: "My job, according to my family: \u201csomething with ___\u201d" },
+    { answer: "MCCLANE",   x: 3, y: 8, dir: "A", clue: "Die Hard's hero, John ___" },
+    { answer: "DARK",      x: 6, y: 3, dir: "A", clue: "Milk, white or ___? How I take my hot cocoa" },
+    { answer: "ICING",     x: 0, y: 4, dir: "A", clue: "What I'll pipe onto all those cookies" },
+    { answer: "YES",       x: 2, y: 1, dir: "A", clue: "Is Die Hard a Christmas movie?" },
+    { answer: "COOKIES",   x: 9, y: 0, dir: "D", clue: "What I'll be baking by the dozen" },
+    { answer: "ITALY",     x: 6, y: 5, dir: "D", clue: "Where I'll be: the boot-shaped country" },
+    { answer: "MOM",       x: 3, y: 6, dir: "D", clue: "Who I'll explain my job to, again" },
+    { answer: "KEVIN",     x: 3, y: 0, dir: "D", clue: "The kid left Home Alone, on my screen every December" },
+    { answer: "COCOA",     x: 1, y: 4, dir: "D", clue: "In my mug every evening: hot ___" }
   ],
   reveal: {
     image: "reveal.svg",          // swap for your own photo, e.g. "reveal.jpg"
@@ -367,13 +367,13 @@ const PUZZLE = {
     // Shown below the image
     after: [
       "I'm back home in Italy with a mug of dark hot cocoa, Home Alone and Die Hard on repeat, and more cookies than any one kitchen should hold.",
-      "At some point I'll also try, once again, to explain to my mamma what I do for a living."
+      "At some point I'll also try, once again, to explain to my mom what I do for a living."
     ]
   }
 };
 /* ---------- End of content ---------- */
 
-const STORE = "wheres-guenda-v2";
+const STORE = "wheres-guenda-v3";
 const $ = id => document.getElementById(id);
 const key = (x, y) => x + "," + y;
 
@@ -637,7 +637,7 @@ function afterChange() {
     solved = true;
     save();
     $("again").hidden = false;
-    status("Solved. Buon Natale!");
+    status("Solved. Merry Christmas!");
     setTimeout(openReveal, 450);
   }
 }
@@ -668,7 +668,7 @@ function render() {
   }
 }
 
-if (solved) { $("again").hidden = false; status("Solved. Buon Natale!"); }
+if (solved) { $("again").hidden = false; status("Solved. Merry Christmas!"); }
 render();
 </script>
 </body>
