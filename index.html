@@ -246,6 +246,7 @@
     margin: 0 0 8px;
     color: var(--red);
   }
+  .reveal-body.after { padding: 24px; }
   .reveal-body p { margin: 0 0 16px; }
   .reveal-body p:last-child { margin-bottom: 0; }
   .x {
@@ -335,6 +336,7 @@
     <div id="revealText"></div>
   </div>
   <img class="reveal-img" id="revealImg" src="reveal.svg" alt="A mug of hot cocoa next to a plate of decorated cookies">
+  <div class="reveal-body after" id="revealAfter"></div>
 </dialog>
 
 <script>
@@ -361,6 +363,11 @@ const PUZZLE = {
     title: "You solved it, congrats!",
     paragraphs: [
       "Here's what Guenda is doing right now and until the 4th of January, when she'll be back."
+    ],
+    // Shown below the image
+    after: [
+      "I'm back home in Italy with a mug of dark hot cocoa, Home Alone and Die Hard on repeat, and more cookies than any one kitchen should hold.",
+      "At some point I'll also try, once again, to explain to my mamma what I do for a living."
     ]
   }
 };
@@ -594,6 +601,7 @@ $("revealImg").src = PUZZLE.reveal.image;
 $("revealImg").alt = PUZZLE.reveal.imageAlt;
 $("revealTitle").textContent = PUZZLE.reveal.title;
 $("revealText").innerHTML = PUZZLE.reveal.paragraphs.map(p => `<p>${p}</p>`).join("");
+$("revealAfter").innerHTML = PUZZLE.reveal.after.map(p => `<p>${p}</p>`).join("");
 $("closeReveal").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
