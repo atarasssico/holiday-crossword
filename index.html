@@ -308,9 +308,7 @@
   .reveal-img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    background: var(--red-soft);
+    height: auto;
   }
   .reveal-body { padding: 24px 64px 16px 24px; }
   .reveal-body .kicker { margin-bottom: 4px; }
@@ -321,7 +319,7 @@
     margin: 0 0 8px;
     color: var(--red);
   }
-  .reveal-body.after { padding: 24px; }
+  .reveal-body.after { padding: 8px 24px 24px; }
   .reveal-body p { margin: 0 0 16px; }
   .reveal-body p:last-child { margin-bottom: 0; }
   .x {
@@ -421,7 +419,7 @@
     <h2 id="revealTitle"></h2>
     <div id="revealText"></div>
   </div>
-  <img class="reveal-img" id="revealImg" src="reveal.jpg" alt="A black paper T-rex wearing a Santa hat, next to a sticky note that says Happy Holidays, Guenda">
+  <img class="reveal-img" id="revealImg" src="reveal.webp" alt="A black paper T-rex wearing a Santa hat, next to a sticky note that says Happy Holidays, Guenda">
   <div class="reveal-body after" id="revealAfter"></div>
 </dialog>
 
@@ -444,7 +442,7 @@ const PUZZLE = {
     { answer: "YES",       x: 8, y: 5, dir: "D", clue: "Is Die Hard a Christmas movie?" }
   ],
   reveal: {
-    image: "reveal.jpg",
+    image: "reveal.webp",
     imageAlt: "A black paper T-rex wearing a Santa hat, next to a sticky note that says Happy Holidays, Guenda",
     title: "You solved it, congrats!",
     paragraphs: [

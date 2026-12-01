@@ -3,5 +3,5 @@
 A tiny holiday crossword for an out-of-office email. Solving it opens a reveal card with an image.
 
 - Everything lives in `index.html`. Edit the `PUZZLE` block at the top of the script to change clues, the reveal text or the image.
-- The reveal image is `reveal.jpg` (`reveal.image` in the `PUZZLE` block).
+- The reveal image is `reveal.webp` (`reveal.image` in the `PUZZLE` block).
 - Static site, no build step. Deploy with Vercel (import the repo, framework preset "Other").
