@@ -25,11 +25,17 @@
     --gold: #f2c14e;
     --gold-soft: #fbe9b7;
     --wrong: #b3261e;
+    --night: #12301f;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    background: var(--paper);
+    background:
+      radial-gradient(ellipse at 20% 0%, #24563f 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 30%, #1d4836 0%, transparent 55%),
+      var(--night);
+    background-attachment: fixed;
+    min-height: 100vh;
     color: var(--ink);
     font-family: "DM Sans", system-ui, sans-serif;
     font-size: 16px;
@@ -37,11 +43,80 @@
     -webkit-tap-highlight-color: transparent;
   }
   .wrap {
+    position: relative;
+    z-index: 1;
     max-width: 1040px;
     margin: 0 auto;
-    padding: 32px 16px 48px;
+    padding: 72px 16px 48px;
   }
-  header { margin-bottom: 24px; }
+  header { margin-bottom: 56px; color: #fffaf2; }
+  header .kicker { color: var(--gold); }
+  header .intro { color: rgba(255,250,242,.8); }
+  .card {
+    position: relative;
+    background: var(--paper);
+    border-radius: 24px;
+    padding: 40px 32px 32px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.35);
+  }
+  @media (max-width: 820px) {
+    .card { padding: 40px 16px 24px; border-radius: 16px; }
+  }
+
+  /* Santa hat on the card corner */
+  .hat {
+    position: absolute;
+    top: -58px;
+    left: -24px;
+    width: 112px;
+    transform-origin: 30% 90%;
+    animation: rock 3.2s ease-in-out infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,.25));
+  }
+  .hat .pom {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: bob 1.6s ease-in-out infinite;
+  }
+  @keyframes rock {
+    0%, 100% { transform: rotate(-14deg); }
+    50% { transform: rotate(-4deg); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(4px) rotate(12deg); }
+  }
+  @media (max-width: 820px) {
+    .hat { width: 88px; top: -46px; left: -8px; }
+  }
+
+  /* Fairy lights */
+  .lights {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .lights svg { display: block; width: 100%; height: 56px; }
+  .bulb { animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hat, .hat .pom, .bulb { animation: none; }
+  }
   .kicker {
     font-size: 13px;
     font-weight: 700;
@@ -284,13 +359,23 @@
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <p class="kicker">Out of office</p>
+    <p class="kicker">Out of office – Xmas 2026</p>
     <h1>What is Guenda doing during her holidays?</h1>
     <p class="intro">I'm off for the holidays. Solve the crossword to see what I'm up to.</p>
   </header>
 
+  <main class="card">
+  <svg class="hat" viewBox="0 0 130 110" aria-hidden="true">
+    <path d="M18 86C24 46 52 12 94 16c13 1 20 12 16 26-10-9-25-7-31 5-5 10-3 25 19 39z" fill="#c8312a"/>
+    <path d="M60 30c14-10 32-14 44-10 4 2 6 6 6 10-10-7-24-6-31 4-7 9-6 24 10 37l-27 5C52 62 50 42 60 30z" fill="#a3221c" opacity=".55"/>
+    <rect x="6" y="76" width="104" height="26" rx="13" fill="#fffaf2"/>
+    <path d="M14 84h88M18 94h80" stroke="#e8dccb" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+    <circle class="pom" cx="112" cy="46" r="12" fill="#fffaf2"/>
+  </svg>
   <div class="layout">
     <div>
       <div class="board">
@@ -325,6 +410,7 @@
       <p class="how">Tap a square and type. Tap it again, or use the arrow next to the clue, to switch between across and down.</p>
     </div>
   </div>
+  </main>
 </div>
 
 <dialog id="reveal" aria-labelledby="revealTitle">
@@ -667,6 +753,64 @@ function render() {
     $("clueText").textContent = "Tap any white square to start.";
   }
 }
+
+
+// ---------- Festive extras ----------
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function drawLights() {
+  const box = $("lights");
+  const w = box.clientWidth, gap = 56, n = Math.ceil(w / gap) + 1;
+  const colors = ["#f2c14e", "#e2483d", "#7fd1b2", "#f4a7b9", "#8ab4ff"];
+  let wire = "M0 8", bulbs = "";
+  for (let i = 0; i < n; i++) {
+    const x0 = i * gap, x1 = x0 + gap, mid = x0 + gap / 2;
+    wire += ` Q${mid} 34 ${x1} 8`;
+    const c = colors[i % colors.length];
+    bulbs += `<g transform="translate(${mid} 21)">
+      <rect x="-3" y="0" width="6" height="6" rx="1" fill="#3a3a2e"/>
+      <ellipse class="bulb" cx="0" cy="14" rx="6" ry="9" fill="${c}" style="animation-delay:${(i * 0.37) % 2.4}s"/>
+    </g>`;
+  }
+  box.innerHTML = `<svg viewBox="0 0 ${w} 56" preserveAspectRatio="none"><path d="${wire}" fill="none" stroke="#0b1f14" stroke-width="2"/>${bulbs}</svg>`;
+}
+drawLights();
+addEventListener("resize", drawLights);
+
+(function snow() {
+  const cv = $("snow"), ctx = cv.getContext("2d");
+  let W, H, flakes = [];
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function size() {
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(160, W * H / 9000));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1 + Math.random() * 3,
+      s: 0.4 + Math.random() * 1.1,
+      a: Math.random() * Math.PI * 2,
+      o: 0.5 + Math.random() * 0.5
+    }));
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      if (!reduceMotion) {
+        f.y += f.s; f.a += 0.01; f.x += Math.sin(f.a) * 0.5;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      }
+      ctx.globalAlpha = f.o;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduceMotion) requestAnimationFrame(frame);
+  }
+  size();
+  addEventListener("resize", () => { size(); if (reduceMotion) frame(); });
+  frame();
+})();
 
 if (solved) { $("again").hidden = false; status("Solved. Merry Christmas!"); }
 render();
