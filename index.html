@@ -847,6 +847,9 @@ addEventListener("resize", drawLights);
   frame();
 })();
 
+// Preview shortcut: add ?reveal to the URL to open the end card directly
+if (new URLSearchParams(location.search).has("reveal")) setTimeout(openReveal, 300);
+
 if (solved) { $("again").hidden = false; status("Solved. Merry Christmas!"); }
 render();
 </script>
