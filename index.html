@@ -264,7 +264,16 @@
   .btn.primary { background: var(--red); border-color: var(--red); color: #fbf6ee; }
   .btn.primary:hover { background: #95201a; border-color: #95201a; }
   .btn[hidden] { display: none; }
-  .status { min-height: 24px; margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+  .status {
+    margin: 16px 0 0;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 500;
+    background: var(--gold-soft);
+    color: var(--ink);
+  }
+  .status:empty { display: none; }
+  .status.bad { background: var(--red-soft); color: #7d1a14; }
 
   .clues h2 {
     font-family: "Fraunces", Georgia, serif;
@@ -322,6 +331,14 @@
   .reveal-body.after { padding: 8px 24px 24px; }
   .reveal-body p { margin: 0 0 16px; }
   .reveal-body p:last-child { margin-bottom: 0; }
+  .reveal-body .signoff {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--red);
+    margin-top: 24px;
+  }
   .x {
     position: absolute;
     top: 16px; right: 16px;
@@ -381,6 +398,8 @@
         <input id="kbd" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Type a letter">
       </div>
 
+      <p class="status" id="status" role="status"></p>
+
       <div class="clue-bar" aria-live="polite">
         <span class="tag" id="clueTag"></span>
         <span class="text" id="clueText"></span>
@@ -393,7 +412,6 @@
         <button class="btn" type="button" id="reset">Start over</button>
         <button class="btn primary" type="button" id="again" hidden>See the surprise</button>
       </div>
-      <p class="status" id="status" role="status"></p>
     </div>
 
     <div class="clues">
@@ -446,13 +464,14 @@ const PUZZLE = {
     imageAlt: "A black paper T-rex in a Santa hat with a speech bubble saying Have a roaring Christmas, next to a sticky note that says Happy Holidays, Guenda",
     title: "You solved it, congrats!",
     paragraphs: [
-      "Here's what Guenda is doing right now and until the 4th of January, when she'll be back."
+      "Here's what Guenda is up to until she's back on the 4th of January."
     ],
     // Shown below the image
     after: [
-      "I'm back home in Italy with a mug of dark hot cocoa, Home Alone and Die Hard on repeat, and more cookies than any one kitchen should hold.",
-      "At some point I'll also try, once again, to explain to my mom what I do for a living."
-    ]
+      "I'm home in Italy with a mug of dark hot cocoa, Home Alone and Die Hard on repeat, and a kitchen slowly disappearing under cookies.",
+      "Somewhere between batches I'll try, once again, to explain to my mom what I do for a living. Wish me luck."
+    ],
+    closing: "See you in January!"
   }
 };
 /* ---------- End of content ---------- */
@@ -644,16 +663,22 @@ $("flip").addEventListener("click", () => {
 });
 
 // Buttons
-const status = msg => { $("status").textContent = msg; };
-$("check").addEventListener("click", () => {
+const status = (msg, bad) => { const el = $("status"); el.textContent = msg; el.classList.toggle("bad", !!bad); };
+function checkGrid() {
   let bad = 0, empty = 0;
   wrong = {};
   for (const [k, c] of cells) {
     if (!entries[k]) empty++;
     else if (entries[k] !== c.sol) { wrong[k] = true; bad++; }
   }
-  if (bad) status(`${bad} ${bad === 1 ? "square is" : "squares are"} wrong. They're crossed out in red.`);
-  else if (empty) status(`Everything so far is right. ${empty} ${empty === 1 ? "square" : "squares"} to go.`);
+  return { bad, empty };
+}
+$("check").addEventListener("click", () => {
+  if (isSolved()) { openReveal(); return; }
+  const { bad, empty } = checkGrid();
+  if (bad && !empty) status(`Almost there! ${bad} ${bad === 1 ? "letter is" : "letters are"} wrong. They're crossed out in red.`, true);
+  else if (bad) status(`${bad} ${bad === 1 ? "letter is" : "letters are"} wrong. They're crossed out in red.`, true);
+  else status(`Everything so far is right. ${empty} ${empty === 1 ? "square" : "squares"} to go.`);
   render();
 });
 $("hint").addEventListener("click", () => {
@@ -685,7 +710,8 @@ $("revealImg").src = PUZZLE.reveal.image;
 $("revealImg").alt = PUZZLE.reveal.imageAlt;
 $("revealTitle").textContent = PUZZLE.reveal.title;
 $("revealText").innerHTML = PUZZLE.reveal.paragraphs.map(p => `<p>${p}</p>`).join("");
-$("revealAfter").innerHTML = PUZZLE.reveal.after.map(p => `<p>${p}</p>`).join("");
+$("revealAfter").innerHTML = PUZZLE.reveal.after.map(p => `<p>${p}</p>`).join("") +
+  `<p class="signoff">${PUZZLE.reveal.closing}</p>`;
 $("closeReveal").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
@@ -715,15 +741,26 @@ function isSolved() {
   return true;
 }
 function afterChange() {
-  save();
-  render();
-  if (!solved && isSolved()) {
+  const done = isSolved();
+  const full = [...cells.keys()].every(k => entries[k]);
+  if (done && !solved) {
     solved = true;
-    save();
     $("again").hidden = false;
     status("Solved. Merry Christmas!");
     setTimeout(openReveal, 450);
+  } else if (!done) {
+    solved = false;
+    $("again").hidden = true;
+    if (full) {
+      // Grid is full but something is wrong: say so instead of staying silent
+      const { bad } = checkGrid();
+      status(`Almost there! ${bad} ${bad === 1 ? "letter is" : "letters are"} wrong. They're crossed out in red.`, true);
+    } else if ($("status").classList.contains("bad") && !Object.keys(wrong).length) {
+      status("");
+    }
   }
+  save();
+  render();
 }
 
 // Render
