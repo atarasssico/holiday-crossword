@@ -346,16 +346,16 @@ const PUZZLE = {
   height: 10,
   // x/y = first letter (0-based column/row), dir A = across, D = down
   words: [
-    { answer: "COMPUTERS", x: 1, y: 6, dir: "A", clue: "My job, according to my family: \u201csomething with ___\u201d" },
-    { answer: "MCCLANE",   x: 3, y: 8, dir: "A", clue: "Die Hard's hero, John ___" },
-    { answer: "DARK",      x: 6, y: 3, dir: "A", clue: "Milk, white or ___? How I take my hot cocoa" },
-    { answer: "ICING",     x: 0, y: 4, dir: "A", clue: "What I'll pipe onto all those cookies" },
-    { answer: "YES",       x: 2, y: 1, dir: "A", clue: "Is Die Hard a Christmas movie?" },
-    { answer: "COOKIES",   x: 9, y: 0, dir: "D", clue: "What I'll be baking by the dozen" },
-    { answer: "ITALY",     x: 6, y: 5, dir: "D", clue: "Where I'll be: the boot-shaped country" },
-    { answer: "MOM",       x: 3, y: 6, dir: "D", clue: "Who I'll explain my job to, again" },
-    { answer: "KEVIN",     x: 3, y: 0, dir: "D", clue: "The kid left Home Alone, on my screen every December" },
-    { answer: "COCOA",     x: 1, y: 4, dir: "D", clue: "In my mug every evening: hot ___" }
+    { answer: "COMPUTERS", x: 0, y: 1, dir: "A", clue: "My job, according to my family: \u201csomething with ___\u201d" },
+    { answer: "MCCLANE",   x: 2, y: 3, dir: "A", clue: "Die Hard's hero, John ___" },
+    { answer: "COCOA",     x: 0, y: 5, dir: "A", clue: "In my mug every evening: hot ___" },
+    { answer: "TIRAMISU",  x: 2, y: 7, dir: "A", clue: "Coffee-soaked dessert I'll have a second (and third) slice of" },
+    { answer: "KEVIN",     x: 5, y: 9, dir: "A", clue: "The kid left Home Alone, on my screen every December" },
+    { answer: "ITALY",     x: 5, y: 0, dir: "D", clue: "Where I'll be: the boot-shaped country" },
+    { answer: "MOM",       x: 2, y: 1, dir: "D", clue: "Who I'll explain my job to, again" },
+    { answer: "COOKIES",   x: 3, y: 3, dir: "D", clue: "What I'll be baking by the dozen" },
+    { answer: "DARK",      x: 5, y: 6, dir: "D", clue: "Milk, white or ___? How I take my hot cocoa" },
+    { answer: "YES",       x: 8, y: 5, dir: "D", clue: "Is Die Hard a Christmas movie?" }
   ],
   reveal: {
     image: "reveal.svg",          // swap for your own photo, e.g. "reveal.jpg"
@@ -373,7 +373,7 @@ const PUZZLE = {
 };
 /* ---------- End of content ---------- */
 
-const STORE = "wheres-guenda-v3";
+const STORE = "wheres-guenda-v4";
 const $ = id => document.getElementById(id);
 const key = (x, y) => x + "," + y;
 
