@@ -308,7 +308,7 @@
   .reveal-img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     background: var(--red-soft);
   }
@@ -421,7 +421,7 @@
     <h2 id="revealTitle"></h2>
     <div id="revealText"></div>
   </div>
-  <img class="reveal-img" id="revealImg" src="reveal.svg" alt="A mug of hot cocoa next to a plate of decorated cookies">
+  <img class="reveal-img" id="revealImg" src="reveal.jpg" alt="A black paper T-rex wearing a Santa hat, next to a sticky note that says Happy Holidays, Guenda">
   <div class="reveal-body after" id="revealAfter"></div>
 </dialog>
 
@@ -444,8 +444,8 @@ const PUZZLE = {
     { answer: "YES",       x: 8, y: 5, dir: "D", clue: "Is Die Hard a Christmas movie?" }
   ],
   reveal: {
-    image: "reveal.svg",          // swap for your own photo, e.g. "reveal.jpg"
-    imageAlt: "A mug of hot cocoa next to a plate of decorated cookies",
+    image: "reveal.jpg",
+    imageAlt: "A black paper T-rex wearing a Santa hat, next to a sticky note that says Happy Holidays, Guenda",
     title: "You solved it, congrats!",
     paragraphs: [
       "Here's what Guenda is doing right now and until the 4th of January, when she'll be back."
