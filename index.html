@@ -319,7 +319,7 @@
     width: 100%;
     height: auto;
   }
-  .reveal-body { padding: 24px 64px 16px 24px; }
+  .reveal-body { padding: 24px 64px 24px 24px; }
   .reveal-body .kicker { margin-bottom: 4px; }
   .reveal-body h2 {
     font-family: "Fraunces", Georgia, serif;
@@ -435,7 +435,6 @@
   </button>
   <div class="reveal-body">
     <h2 id="revealTitle"></h2>
-    <div id="revealText"></div>
   </div>
   <img class="reveal-img" id="revealImg" src="reveal.webp" alt="A black paper T-rex in a Santa hat with a speech bubble saying Have a roaring Christmas, next to a sticky note that says Happy Holidays, Guenda">
   <div class="reveal-body after" id="revealAfter"></div>
@@ -445,38 +444,40 @@
 /* ---------- Content: edit this block ---------- */
 const PUZZLE = {
   width: 10,
-  height: 10,
+  height: 11,
   // x/y = first letter (0-based column/row), dir A = across, D = down
   words: [
-    { answer: "COMPUTERS", x: 0, y: 1, dir: "A", clue: "My job, according to my family: \u201csomething with ___\u201d" },
-    { answer: "MCCLANE",   x: 2, y: 3, dir: "A", clue: "Die Hard's hero, John ___" },
-    { answer: "COCOA",     x: 0, y: 5, dir: "A", clue: "In my mug every evening: hot ___" },
-    { answer: "TIRAMISU",  x: 2, y: 7, dir: "A", clue: "Coffee-soaked dessert I'll have a second (and third) slice of" },
-    { answer: "KEVIN",     x: 5, y: 9, dir: "A", clue: "The kid left Home Alone, on my screen every December" },
-    { answer: "ITALY",     x: 5, y: 0, dir: "D", clue: "Where I'll be: the boot-shaped country" },
-    { answer: "MOM",       x: 2, y: 1, dir: "D", clue: "Who I'll explain my job to, again" },
-    { answer: "COOKIES",   x: 3, y: 3, dir: "D", clue: "What I'll be baking by the dozen" },
-    { answer: "DARK",      x: 5, y: 6, dir: "D", clue: "Milk, white or ___? How I take my hot cocoa" },
-    { answer: "YES",       x: 8, y: 5, dir: "D", clue: "Is Die Hard a Christmas movie?" }
+    { answer: "COMPUTERS", x: 1, y: 8, dir: "A", clue: "My job, according to my family: \u201csomething with ___\u201d" },
+    { answer: "MCCLANE",   x: 0, y: 6, dir: "A", clue: "Die Hard's hero, John ___" },
+    { answer: "COCOA",     x: 1, y: 6, dir: "D", clue: "In my mug every evening: hot ___" },
+    { answer: "APPLE",     x: 4, y: 6, dir: "D", clue: "Sugar, spice and everything nice: my ___ crumble" },
+    { answer: "KEVIN",     x: 5, y: 2, dir: "D", clue: "The kid left Home Alone, on my screen every December" },
+    { answer: "ITALY",     x: 4, y: 0, dir: "A", clue: "Where I'll be: the boot-shaped country" },
+    { answer: "MOM",       x: 0, y: 4, dir: "D", clue: "Who I'll explain my job to, again" },
+    { answer: "COOKIES",   x: 2, y: 2, dir: "A", clue: "What I'll be baking by the dozen" },
+    { answer: "DARK",      x: 8, y: 6, dir: "D", clue: "Milk, white or ___? How I take my hot cocoa" },
+    { answer: "YES",       x: 8, y: 0, dir: "D", clue: "Is Die Hard a Christmas movie?" }
   ],
   reveal: {
     image: "reveal.webp",
     imageAlt: "A black paper T-rex in a Santa hat with a speech bubble saying Have a roaring Christmas, next to a sticky note that says Happy Holidays, Guenda",
     title: "You solved it, congrats!",
     paragraphs: [
-      "Here's what Guenda is up to until she's back on the 4th of January."
+      "Here's what Guenda is up to until she's back on the <strong>4th of January</strong>."
     ],
     // Shown below the image
     after: [
       "I'm back to my place with a mug of dark hot cocoa, Home Alone and Die Hard on repeat on TV, and a kitchen slowly disappearing under Mandelbrot cookies.",
-      "Somewhere between batches I'll try, once again, to explain to my mom what I do for a living. Wish me luck."
+      "Baking is only half the job: every cookie gets decorated, so expect icing on every surface and sprinkles in places sprinkles should never be.",
+      "And when I meet up with friends, I'm bringing apple crumble pie. Like the Powerpuff Girls, it's made of sugar, spice, and everything nice, which is exactly why it's the perfect apple crumble.",
+      "Somewhere between batches I'll try, once again, to explain to my mom what I do for a living. She'll listen, nod, and then tell everyone that I “work with computers,” as if I spend my days just sitting in front of a monitor doing magic. Yes, occasionally she also asks me to fix her printer. Wish me luck."
     ],
-    closing: "See you in January!"
+    closing: "See you on the 4th of January!"
   }
 };
 /* ---------- End of content ---------- */
 
-const STORE = "wheres-guenda-v4";
+const STORE = "wheres-guenda-v5";
 const $ = id => document.getElementById(id);
 const key = (x, y) => x + "," + y;
 
@@ -709,8 +710,7 @@ const dlg = $("reveal");
 $("revealImg").src = PUZZLE.reveal.image;
 $("revealImg").alt = PUZZLE.reveal.imageAlt;
 $("revealTitle").textContent = PUZZLE.reveal.title;
-$("revealText").innerHTML = PUZZLE.reveal.paragraphs.map(p => `<p>${p}</p>`).join("");
-$("revealAfter").innerHTML = PUZZLE.reveal.after.map(p => `<p>${p}</p>`).join("") +
+$("revealAfter").innerHTML = [...PUZZLE.reveal.paragraphs, ...PUZZLE.reveal.after].map(p => `<p>${p}</p>`).join("") +
   `<p class="signoff">${PUZZLE.reveal.closing}</p>`;
 $("closeReveal").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
