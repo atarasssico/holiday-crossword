@@ -230,16 +230,15 @@
     opacity: .85;
   }
   .clue-bar .text { font-weight: 500; }
+  .clue-bar .nav { margin-left: auto; flex: none; display: flex; gap: 8px; }
   .clue-bar button {
-    margin-left: auto;
-    flex: none;
+    display: grid; place-items: center;
+    padding: 0;
     background: transparent;
     border: 1px solid rgba(251,246,238,.4);
     color: #fbf6ee;
     border-radius: 8px;
-    width: 32px; height: 32px;
-    font: inherit;
-    font-size: 18px;
+    width: 40px; height: 40px;
     cursor: pointer;
   }
 
@@ -403,7 +402,10 @@
       <div class="clue-bar" aria-live="polite">
         <span class="tag" id="clueTag"></span>
         <span class="text" id="clueText"></span>
-        <button type="button" id="flip" aria-label="Switch direction" title="Switch direction">&#8645;</button>
+        <span class="nav">
+          <button type="button" id="prevClue" aria-label="Previous clue" title="Previous clue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" id="nextClue" aria-label="Next clue" title="Next clue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </span>
       </div>
 
       <div class="actions">
@@ -423,7 +425,7 @@
         <h2>Down</h2>
         <ol id="down"></ol>
       </section>
-      <p class="how">Tap a square and type. Tap it again, or use the arrow next to the clue, to switch between across and down.</p>
+      <p class="how">Tap a square and type. Tap it again to switch between across and down. Use the arrows next to the clue to jump to the previous or next clue.</p>
     </div>
   </div>
   </main>
@@ -463,13 +465,13 @@ const PUZZLE = {
     imageAlt: "A black paper T-rex in a Santa hat with a speech bubble saying Have a roaring Christmas, next to a sticky note that says Happy Holidays, Guenda",
     title: "You solved it, congrats!",
     paragraphs: [
-      "Here's what Guenda is up to until she's back on the <strong>4th of January</strong>."
+      "Here's what I'm usually up to during holidays:"
     ],
     // Shown below the image
     after: [
-      "I'm back to my place with a mug of dark hot cocoa, Home Alone and Die Hard on repeat on TV, and a kitchen slowly disappearing under Mandelbrot cookies.",
-      "Baking is only half the job: every cookie gets decorated, so expect icing on every surface and sprinkles in places sprinkles should never be.",
-      "And when I meet up with friends, I'm bringing apple crumble pie. Like the Powerpuff Girls, it's made of sugar, spice, and everything nice, which is exactly why it's the perfect apple crumble.",
+      "I'm back to my place with a mug of dark hot cocoa, Home Alone and Die Hard on repeat, and a kitchen buried under Mandelbrot cookies.",
+      "Every cookie gets decorated, so expect icing on every surface and sprinkles in places sprinkles should never be.",
+      "When I meet up with friends, I bring apple crumble pie. Like the Powerpuff Girls, it's sugar, spice, and everything nice.",
       "Somewhere between batches I'll try, once again, to explain to my mom what I do for a living. She'll listen, nod, and then tell everyone that I “work with computers,” as if I spend my days just sitting in front of a monitor doing magic. Yes, occasionally she also asks me to fix her printer. Wish me luck."
     ],
     closing: "See you on the 4th of January!"
@@ -617,8 +619,9 @@ function move(dx, dy) {
 }
 function nextWord(back) {
   const order = PUZZLE.words.slice().sort((a, b) => (a.dir === b.dir ? a.num - b.num : a.dir === "A" ? -1 : 1));
-  const cur = currentWord();
+  const cur = sel.k ? currentWord() : undefined;
   let i = order.findIndex(w => w.index === cur);
+  if (i < 0) { selectWord(order[back ? order.length - 1 : 0].index); return; }
   i = (i + (back ? -1 : 1) + order.length) % order.length;
   selectWord(order[i].index);
 }
@@ -634,7 +637,7 @@ kbd.addEventListener("keydown", e => {
   else if (k === "ArrowUp") { e.preventDefault(); move(0, -1); }
   else if (k === "ArrowDown") { e.preventDefault(); move(0, 1); }
   else if (k === "Tab" || k === "Enter") { e.preventDefault(); nextWord(e.shiftKey); }
-  else if (k === " ") { e.preventDefault(); $("flip").click(); }
+  else if (k === " ") { e.preventDefault(); flipDir(); }
 });
 // Mobile keyboards often skip keydown, so read the input value too
 kbd.addEventListener("input", () => {
@@ -654,14 +657,16 @@ document.addEventListener("keydown", e => {
   }
 });
 
-$("flip").addEventListener("click", () => {
+function flipDir() {
   const c = cells.get(sel.k);
   if (!c) { selectWord(0); return; }
   const other = sel.dir === "A" ? "D" : "A";
   if (c.words[other] !== undefined) sel.dir = other;
   focusKbd();
   render();
-});
+}
+$("prevClue").addEventListener("click", () => nextWord(true));
+$("nextClue").addEventListener("click", () => nextWord(false));
 
 // Buttons
 const status = (msg, bad) => { const el = $("status"); el.textContent = msg; el.classList.toggle("bad", !!bad); };
